@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+
+  /* Global HUD Theme variables - Default Cyber/Teal */
+  --hud-theme-name: 'default';
+  --hud-primary: #06b6d4;
+  --hud-primary-rgb: 6, 182, 212;
+  --hud-primary-glow: rgba(6, 182, 212, 0.4);
+  --hud-bg-card: #0f172a;
+  --hud-border-card: #1e293b;
+  --hud-gauge-track: #1e293b;
+  --hud-gauge-speed-color: #ffffff;
+  --hud-gauge-unit-color: #06b6d4;
+  --hud-accent: #38bdf8;
+  --hud-ambient: radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, transparent 70%);
+}
+
+/* Racing Mode Theme: High-contrast aggressive red/neon yellow/deep carbon racing HUD */
+[data-hud-theme="racing"] {
+  --hud-theme-name: 'racing';
+  --hud-primary: #ef4444;
+  --hud-primary-rgb: 239, 68, 68;
+  --hud-primary-glow: rgba(239, 68, 68, 0.55);
+  --hud-bg-card: #0a0505;
+  --hud-border-card: #3f1010;
+  --hud-gauge-track: #2a0b0b;
+  --hud-gauge-speed-color: #fef08a;
+  --hud-gauge-unit-color: #ef4444;
+  --hud-accent: #eab308;
+  --hud-ambient: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, rgba(234, 179, 8, 0.15) 50%, transparent 75%);
+}
+
+/* Night Mode Theme: Soft amber/orange OLED friendly, reduces eye strain in dark cabins */
+[data-hud-theme="night"] {
+  --hud-theme-name: 'night';
+  --hud-primary: #f97316;
+  --hud-primary-rgb: 249, 115, 22;
+  --hud-primary-glow: rgba(249, 115, 22, 0.4);
+  --hud-bg-card: #0c0804;
+  --hud-border-card: #2d1808;
+  --hud-gauge-track: #231206;
+  --hud-gauge-speed-color: #fed7aa;
+  --hud-gauge-unit-color: #fb923c;
+  --hud-accent: #f59e0b;
+  --hud-ambient: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, rgba(180, 83, 9, 0.15) 55%, transparent 75%);
+}
+
+/* Cyber Neon Mode: Emerald & Neon Green Futuristic Cockpit */
+[data-hud-theme="cyber"] {
+  --hud-theme-name: 'cyber';
+  --hud-primary: #10b981;
+  --hud-primary-rgb: 16, 185, 129;
+  --hud-primary-glow: rgba(16, 185, 129, 0.45);
+  --hud-bg-card: #04120c;
+  --hud-border-card: #064e3b;
+  --hud-gauge-track: #063226;
+  --hud-gauge-speed-color: #6ee7b7;
+  --hud-gauge-unit-color: #34d399;
+  --hud-accent: #059669;
+  --hud-ambient: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(5, 150, 105, 0.15) 55%, transparent 75%);
+}
+
+.font-mono-numbers {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Custom leaflet map adjustments for dark theme */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #090d16;
+  font-family: inherit;
+}
+
+.leaflet-tile {
+  filter: brightness(0.85) contrast(1.15) invert(1) hue-rotate(180deg) saturate(0.65);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #334155 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid #334155 !important;
+}
+
+.leaflet-popup-tip {
+  background: #0f172a !important;
+}
+
+/* Pulse animation for active GPS recording */
+@keyframes radar-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.animate-radar-ping {
+  animation: radar-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Subtle visual speed limit exceed animations */
+@keyframes subtle-screen-flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.22; }
+}
+
+.animate-subtle-screen-flash {
+  animation: subtle-screen-flash 1.6s ease-in-out infinite;
+}
+
+@keyframes subtle-border-glow {
+  0%, 100% {
+    box-shadow: inset 0 0 0 3px rgba(244, 63, 94, 0.25), 0 0 25px rgba(244, 63, 94, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 0 5px rgba(244, 63, 94, 0.75), 0 0 45px rgba(244, 63, 94, 0.65);
+  }
+}
+
+.animate-subtle-border-glow {
+  animation: subtle-border-glow 1.4s ease-in-out infinite;
+}
+
+/* Custom scrollbar for mobile drawers & tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
